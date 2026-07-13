@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Semantic Theme Tokens */
+  --color-background: var(--theme-background);
+  --color-surface: var(--theme-surface);
+  --color-surface-secondary: var(--theme-surface-secondary);
+  --color-card: var(--theme-card);
+  --color-sidebar: var(--theme-sidebar);
+  --color-navbar: var(--theme-navbar);
+  --color-border: var(--theme-border);
+  
+  --color-primary: var(--theme-primary);
+  --color-primary-hover: var(--theme-primary-hover);
+  --color-secondary: var(--theme-secondary);
+  --color-accent: var(--theme-accent);
+  --color-muted: var(--theme-muted);
+  
+  --color-success: var(--theme-success);
+  --color-warning: var(--theme-warning);
+  --color-danger: var(--theme-danger);
+  --color-info: var(--theme-info);
+  
+  --color-text-primary: var(--theme-text-primary);
+  --color-text-secondary: var(--theme-text-secondary);
+  --color-text-muted: var(--theme-text-muted);
+  
+  --shadow-soft: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+  --shadow-glow: 0 8px 32px -4px rgba(0, 0, 0, 0.3);
+}
+
+@layer base {
+  :root {
+    /* Enterprise Light Theme */
+    --theme-background: #F8FAFC;
+    --theme-surface: #FFFFFF;
+    --theme-surface-secondary: #F1F5F9;
+    --theme-card: #FFFFFF;
+    --theme-sidebar: #FFFFFF;
+    --theme-navbar: rgba(255, 255, 255, 0.9);
+    --theme-border: #E2E8F0;
+    
+    --theme-primary: #2563EB;
+    --theme-primary-hover: #1D4ED8;
+    --theme-secondary: #4F46E5;
+    --theme-accent: #0EA5E9;
+    --theme-muted: #94A3B8;
+    
+    --theme-success: #10B981;
+    --theme-warning: #F59E0B;
+    --theme-danger: #EF4444;
+    --theme-info: #06B6D4;
+    
+    --theme-text-primary: #0F172A;
+    --theme-text-secondary: #475569;
+    --theme-text-muted: #94A3B8;
+  }
+
+  .dark {
+    /* Enterprise Dark Theme */
+    --theme-background: #0F172A;
+    --theme-surface: #1E293B;
+    --theme-surface-secondary: #111827;
+    --theme-card: #1E293B;
+    --theme-sidebar: #111827;
+    --theme-navbar: rgba(15, 23, 42, 0.85);
+    --theme-border: #334155;
+    
+    --theme-primary: #3B82F6;
+    --theme-primary-hover: #60A5FA;
+    --theme-secondary: #6366F1;
+    --theme-accent: #38BDF8;
+    --theme-muted: #94A3B8;
+    
+    --theme-success: #22C55E;
+    --theme-warning: #FBBF24;
+    --theme-danger: #F87171;
+    --theme-info: #22D3EE;
+    
+    --theme-text-primary: #F8FAFC;
+    --theme-text-secondary: #CBD5E1;
+    --theme-text-muted: #94A3B8;
+  }
+
+  /* Global smooth theme transition */
+  *, *::before, *::after {
+    transition-property: background-color, border-color, color, fill, stroke, box-shadow;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 300ms;
+  }
+
+  body {
+    @apply antialiased bg-background text-text-primary;
+  }
+  
+  /* Selection styling */
+  ::selection {
+    @apply bg-primary/30 text-text-primary;
+  }
+
+  /* Custom scrollbar for premium feel */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-full border-[2px] border-transparent bg-clip-padding;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-text-muted;
+  }
+}
